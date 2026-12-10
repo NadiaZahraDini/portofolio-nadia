@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadia Zahra Dini – Portofolio</title>
+<meta name="description" content="Portofolio Nadia Zahra Dini, Mahasiswa Informatika yang sedang mengembangkan kemampuan dan pengalamannya melalui berbagai proses pembelajaran dan proyek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* PALET: tema gelap. Ganti nilai di sini untuk mengubah seluruh warna halaman */
+    color-scheme:dark;
+    --bg:#0F1724; --ink:#E7ECF4; --muted:#9AA7BB; --line:#26344A;
+    --accent:#7C93FF;          /* tombol, garis, penanda */
+    --accent2:#A78BFA;         /* warna pendamping (ungu muda) */
+    --accent-ink:#0F1724;      /* teks di atas warna aksen */
+    --accent-text:#7C93FF;     /* teks aksen */
+    --panel:#172236; --card:#131D2E;
+    --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+    --body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent-text);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto;position:relative}
+
+  header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:.9rem;gap:1rem}
+  .brand{font:800 1.05rem var(--display);text-decoration:none}
+  nav{display:flex;gap:1.1rem;overflow-x:auto}
+  nav a{position:relative;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;white-space:nowrap;padding-block:.3rem;transition:color .25s}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  nav a:hover,nav a:focus-visible{color:var(--ink)}
+  nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+
+  /* ===== HERO ===== */
+  .hero-bg{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--bg))}
+  .dots{position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.4px,transparent 1.4px);background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 15%,transparent 70%)}
+  .hero{padding-block:clamp(3.5rem,10vw,7rem)}
+  .hero h1{font:800 clamp(3.2rem,12vw,9rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 1.6rem}
+  .hero h1 span{display:block}
+  p.lead{max-width:34rem;font-size:1.15rem;color:var(--muted);margin:0 0 2rem}
+  .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font-family:inherit;font-size:1rem}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{color:var(--ink);border-color:var(--line);background:transparent}
+  .btn.ghost:hover{border-color:var(--accent)}
+
+  /* pita keahlian (statis) */
+  .strip{border-block:1px solid var(--line);background:var(--panel);color:var(--ink)}
+  .strip ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;justify-content:space-between;gap:.6rem 2rem}
+  .strip li{font:800 1.05rem var(--display);display:inline-flex;align-items:center;gap:.7rem}
+  .strip li::before{content:"";width:.5rem;height:.5rem;background:var(--accent);transform:rotate(45deg)}
+
+  /* ===== SECTION ===== */
+  section{padding-block:clamp(3rem,7vw,5rem);border-top:1px solid var(--line)}
+  .strip + section{border-top:0}
+  h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 2rem;display:inline-block;position:relative}
+  h2::after{content:"";position:absolute;left:0;bottom:-.45rem;height:5px;width:60%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px}
+
+  /* paragraf Tentang saya: rata kiri-kanan */
+  .about p{margin:0 0 1rem;max-width:38rem;text-align:justify}
+
+  /* ===== ANIMASI: hanya Pendidikan & Pengalaman kerja ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+  h2.reveal::after{width:0;transition:width .8s .2s cubic-bezier(.2,.7,.2,1)}
+  h2.reveal.in::after{width:60%}
+
+  .timeline{list-style:none;margin:0;padding:0 0 0 1.8rem;position:relative}
+  .timeline::before{content:"";position:absolute;left:7px;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
+  .timeline::after{content:"";position:absolute;left:7px;top:.4rem;width:2px;height:var(--fill,0%);max-height:calc(100% - .8rem);background:linear-gradient(var(--accent),var(--accent2));transition:height .3s}
+  .timeline li{position:relative;padding-bottom:1.8rem}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-1.8rem;top:.45rem;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent2)}
+  .timeline li.now::before{background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+  .timeline h3{font:800 1.25rem/1.25 var(--display);margin:0}
+  .timeline .when{color:var(--accent-text);font-weight:600;font-size:.95rem}
+  .timeline p{margin:.3rem 0 0;color:var(--muted);max-width:38rem}
+  .timeline ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted)}
+  .badge{display:inline-block;font-size:.8rem;font-weight:600;padding:.05rem .6rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);margin-left:.5rem;vertical-align:.1em}
+
+  /* proyek */
+  .projects{list-style:none;margin:0;padding:0}
+  .project{display:grid;grid-template-columns:1.1fr 1.4fr;gap:1.5rem;padding:1.6rem .5rem;border-top:1px solid var(--line)}
+  .project:last-child{border-bottom:1px solid var(--line)}
+  .project:hover{background:var(--panel)}
+  .project h3{font:800 1.4rem/1.2 var(--display);margin:0 0 .4rem}
+  .project .meta{color:var(--muted);font-size:.95rem}
+  .project p{margin:0 0 .8rem}
+  .project a{font-weight:600;color:var(--accent-text)}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;list-style:none}
+  .tags li{border:1px solid var(--line);border-radius:6px;padding:.1rem .55rem;font-size:.88rem;color:var(--muted)}
+
+  /* keahlian */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+  .skill h3{font:800 1.1rem var(--display);margin:0 0 .6rem}
+  .skill ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+  .skill{border-top:4px solid var(--accent)}
+  .skill:nth-child(2){border-top-color:var(--accent2)}
+  .skill:nth-child(3){border-top-color:var(--accent)}
+  .skill:nth-child(4){border-top-color:var(--accent2)}
+
+  /* sertifikat */
+  .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.2rem;margin-bottom:1.5rem}
+  .cert{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;text-decoration:none}
+  .cert:hover{border-color:var(--accent)}
+  .thumb{aspect-ratio:1.414/1;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+  .thumb canvas{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .thumb svg{width:2.2rem;height:2.2rem;color:var(--accent-text)}
+  .cert h3{font:800 1.05rem/1.3 var(--display);margin:0}
+  .cert .meta{margin-top:auto;color:var(--muted);font-size:.95rem}
+  .cert .open{color:var(--accent-text);font-weight:600;font-size:.92rem}
+  .empty{border:2px dashed var(--line);border-radius:16px;padding:1.5rem;color:var(--muted);text-align:center;grid-column:1/-1}
+
+  /* kontak */
+  .contact p{max-width:none;margin:0 0 1.5rem}
+  .socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+  .social{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;font-weight:600}
+  .social svg{width:2.1rem;height:2.1rem;flex:none}
+  .social span{min-width:0}
+  .social small{display:block;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+  .social:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .social:hover small{color:inherit}
+
+  footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.92rem}
+
+  @media (max-width:560px){ .socials{grid-template-columns:1fr} }
+  @media (max-width:760px){ .project{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    nav a::after{transition:none}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    h2.reveal::after{width:60%}
+    .timeline::after{height:calc(100% - .8rem)}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas">Nadia Zahra Dini</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#sertifikat">Sertifikat</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="hero-bg">
+    <div class="dots" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <h1 aria-label="Nadia Zahra Dini"><span>Nadia</span><span>Zahra</span><span>Dini</span></h1>
+      <p class="lead">Mahasiswa Informatika yang sedang mengembangkan kemampuan dan pengalaman melalui berbagai proses pembelajaran dan proyek.</p>
+      <div class="btns">
+        <a class="btn primary" href="#keahlian">Lihat keahlian</a>
+        <a class="btn ghost" href="#kontak">Hubungi saya</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap">
+      <ul>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <div class="wrap about">
+      <div>
+        <h2>Tentang saya</h2>
+        <p>Saya merupakan mahasiswa Program Studi Informatika yang senang mempelajari hal-hal baru, mencoba berbagai pengalaman, dan mengembangkan kemampuan diri melalui proses pembelajaran.</p>
+        <p>Selama menempuh perkuliahan, saya mendapatkan kesempatan untuk mengenal berbagai bidang dalam Informatika serta mengerjakan beberapa proyek sebagai bagian dari proses belajar. Dari pengalaman tersebut, saya belajar untuk lebih teliti, bertanggung jawab, dan mampu menyelesaikan permasalahan secara bertahap.</p>
+        <p>Melalui portofolio ini, saya ingin memberikan gambaran mengenai perjalanan akademik, pengalaman, dan hal-hal yang telah saya pelajari selama ini.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pendidikan">
+    <div class="wrap">
+      <h2 class="reveal">Pendidikan</h2>
+      <ol class="timeline" data-fill>
+        <li class="now reveal">
+          <span class="when">Sekarang</span>
+          <h3>S1 Informatika <span class="badge">sedang ditempuh</span></h3>
+          <p>Universitas Islam Negeri Sultan Maulana Hasanuddin Banten.</p>
+        </li>
+        <li class="reveal d1">
+          <span class="when">2020 – 2023</span>
+          <h3>Sekolah Menengah Atas</h3>
+          <p>SMAS 2 Daar el-Qolam.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <div class="wrap">
+      <h2 class="reveal">Pengalaman kerja</h2>
+      <ol class="timeline" data-fill>
+        <li class="now reveal">
+          <span class="when">Februari 2026 – Juli 2026</span>
+          <h3>Magang</h3>
+          <p>Kementerian Agama Kota Cilegon.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="wrap">
+      <h2>Proyek</h2>
+      <ul class="projects">
+        <!-- Salin blok <li> ini untuk menambah proyek -->
+        <li class="project">
+          <div>
+            <h3>Klasifikasi digit dengan CNN</h3>
+          </div>
+          <div>
+            <p>Melakukan eksperimen menggunakan metode Convolutional Neural Network (CNN) untuk mengenali angka tulisan tangan berdasarkan dataset Digits 8×8.</p>
+            <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>Google Colab</li></ul>
+            <p style="margin-top:.8rem"><a href="https://colab.research.google.com/drive/1ngtC0JTUqmJLlfaDPjdkLnub0RUdp7TN?usp=sharing" target="_blank" rel="noopener">Lihat kode</a></p>
+          </div>
+        </li>
+        <li class="project">
+          <div>
+            <h3>Optimisasi jaringan saraf tiruan</h3>
+          </div>
+          <div>
+            <p>Melakukan eksperimen dengan membandingkan optimizer SGD, RMSprop, dan Adam, serta menganalisis pengaruh fungsi aktivasi dan learning rate terhadap hasil akurasi model.</p>
+            <ul class="tags"><li>Python</li><li>Keras</li><li>Deep Learning</li><li>Google Colab</li></ul>
+            <p style="margin-top:.8rem"><a href="https://colab.research.google.com/drive/1QBMCF1YWspM-kFQHf8MUy9oHfA1BihWc?usp=sharing" target="_blank" rel="noopener">Lihat kode</a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <div class="wrap">
+      <h2>Keahlian</h2>
+      <div class="skills">
+        <div class="skill">
+          <h3>Microsoft Office</h3>
+          <ul><li>Microsoft Word</li><li>Microsoft Excel</li><li>Microsoft PowerPoint</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Pemrograman</h3>
+          <ul><li>Python</li><li>MySQL</li><li>Selenium WebDriver</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Bahasa</h3>
+          <ul><li>Bahasa Arab</li><li>Bahasa Inggris</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sertifikat">
+    <div class="wrap">
+      <h2>Sertifikat seminar</h2>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <h2>Kontak</h2>
+      <p>Jika ingin mengenal saya lebih lanjut, silakan hubungi saya melalui kontak berikut.</p>
+      <ul class="socials">
+        <li><a class="social" href="https://wa.me/6285776845268" target="_blank" rel="noopener">
+          <!-- WhatsApp: hijau asli -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.35A10 10 0 1 0 12 2z"/><path fill="#fff" transform="translate(6.2 5.9) scale(.5)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>WhatsApp<small>+62 857-7684-5268</small></span></a></li>
+        <li><a class="social" href="mailto:nadiiaz.dni365@gmail.com">
+          <!-- Email: logo Gmail -->
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="3" fill="#fff"/><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3V16.2z"/><polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859C9.132 8.301 8.228 8 7.298 8 4.924 8 3 9.924 3 12.298z"/><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341C38.868 8.301 39.772 8 40.702 8 43.076 8 45 9.924 45 12.298z"/></svg>
+          <span>Email<small>nadiiaz.dni365@gmail.com</small></span></a></li>
+        <li><a class="social" href="https://instagram.com/nadd_dini" target="_blank" rel="noopener">
+          <!-- Instagram: gradasi asli -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1.1" fill="#fff"/></svg>
+          <span>Instagram<small>@nadd_dini</small></span></a></li>
+        <li><a class="social" href="https://www.threads.net/@nadd_dini" target="_blank" rel="noopener">
+          <!-- Threads: hitam asli -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#101010" stroke="#3A4558"/><g transform="translate(5 5) scale(.58)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></g></svg>
+          <span>Threads<small>@nadd_dini</small></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="tahun"></span> Nadia Zahra Dini</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  /* ===== DAFTAR SERTIFIKAT (edit di sini) =====
+     Taruh PDF di folder sertifikat/ lalu tambahkan barisnya. */
+  const SERTIFIKAT = [
+    {
+      judul: "Karirnex Bootcamp Excel 1",
+      penyelenggara: "Karirnex",
+      tahun: "",
+      file: "sertifikat/Sertifikat Karirnex Bootcamp Excel 1 - Nadia Zahra Dini.pdf"
+    },
+    {
+      judul: "e-Sertifikat",
+      penyelenggara: "",
+      tahun: "",
+      file: "sertifikat/e-Sertifikat Nadia Zahra Dini.pdf"
+    }
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  $("#tahun").textContent = new Date().getFullYear();
+
+  const docIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  async function renderThumb(url, box) {
+    if (!window.pdfjsLib) return;
+    try {
+      const pdf = await pdfjsLib.getDocument(url).promise;
+      const page = await pdf.getPage(1);
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: (640 / base.width) * Math.min(window.devicePixelRatio || 1, 2) });
+      const cv = document.createElement("canvas");
+      cv.width = vp.width; cv.height = vp.height;
+      await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+      box.replaceChildren(cv);
+    } catch (err) { /* jika gagal, ikon dokumen tetap tampil */ }
+  }
+  const certBox = $("#certs");
+  function addCert(c) {
+    certBox.querySelector(".empty")?.remove();
+    const a = document.createElement("a");
+    a.className = "cert";
+    a.href = c.file; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = "<div class='thumb'>" + docIcon + "</div><h3></h3><span class='meta'></span><span class='open'>Buka PDF</span>";
+    a.querySelector("h3").textContent = c.judul;
+    a.querySelector(".meta").textContent = [c.penyelenggara, c.tahun].filter(Boolean).join(" · ");
+    certBox.appendChild(a);
+    renderThumb(c.file, a.querySelector(".thumb"));
+  }
+  SERTIFIKAT.forEach(addCert);
+  if (!SERTIFIKAT.length) certBox.innerHTML = '<div class="empty">Belum ada sertifikat. Tambahkan PDF kamu di sini.</div>';
+
+  /* animasi Pendidikan & Pengalaman: muncul saat di-scroll + garis timeline terisi */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  const tls = document.querySelectorAll("[data-fill]");
+  function onScroll() {
+    tls.forEach(t => {
+      const r = t.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
+      t.style.setProperty("--fill", (p * 100) + "%");
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
